@@ -21,4 +21,6 @@ body {
 
   --color-blue-50: #e8edf5;
   --color-blue-900: #0a2a51;
+
+  --text-tiny: 0.8125rem;
 }
