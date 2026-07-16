@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+body {
+  direction: rtl;
+}
+
 @theme {
   --color-*: initial;
   --color-gray-0: #ffffff;
