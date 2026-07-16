@@ -23,4 +23,6 @@ body {
   --color-blue-900: #0a2a51;
 
   --text-tiny: 0.8125rem;
+
+  --shadow-sm: 0 2px 2px 0 rgb(0 0 0 / 0.08);
 }
