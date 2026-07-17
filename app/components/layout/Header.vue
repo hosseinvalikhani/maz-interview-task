@@ -3,7 +3,7 @@
     class="sticky top-0 flex justify-between h-18 z-50 bg-gray-0 p-4 rounded-t-lg rounded-b-2xl shadow-sm lg:justify-end lg:p-10 lg:h-30 lg:gap-24.75 lg:px-20 xl:gap-57.5 xl:px-41"
   >
     <button
-      class="p-3 outline outline-red-300 rounded-lg hover:cursor-pointer lg:hidden"
+      class="p-3 bg-gray-0 outline outline-red-300 rounded-lg hover:cursor-pointer lg:hidden"
       aria-label="Open menu"
     >
       <HamburgerIcon class="w-4 h-4 text-red-300" />
