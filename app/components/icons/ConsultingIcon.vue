@@ -28,7 +28,7 @@
     />
     <path
       d="M5.66669 7.65997H3.66669"
-      stroke="#292D32"
+      stroke="currentColor"
       stroke-width="1.5"
       stroke-linecap="round"
       stroke-linejoin="round"
