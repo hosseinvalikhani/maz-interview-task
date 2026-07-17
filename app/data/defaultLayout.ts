@@ -7,7 +7,7 @@ import PhoneCallIcon from "~/components/icons/PhoneCallIcon.vue";
 import TelegramIcon from "~/components/icons/TelegramIcon.vue";
 import YoutubeIcon from "~/components/icons/YoutubeIcon.vue";
 import TwitterIcon from "~/components/icons/TwitterIcon.vue";
-import InstagramIcon from "~/components/InstagramIcon.vue";
+import InstagramIcon from "~/components/icons/InstagramIcon.vue";
 import LinkedinIcon from "~/components/icons/LinkedinIcon.vue";
 
 export const navItems: NavItem[] = [
