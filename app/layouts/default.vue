@@ -177,25 +177,7 @@ import YoutubeIcon from "~/components/icons/YoutubeIcon.vue";
 import TwitterIcon from "~/components/icons/TwitterIcon.vue";
 import InstagramIcon from "~/components/InstagramIcon.vue";
 import LinkedinIcon from "~/components/icons/LinkedinIcon.vue";
-
-interface NavItem {
-  label: string;
-  to: string;
-  icon: Component;
-}
-
-interface FooterItem {
-  label: string;
-  href: string;
-  type?: "internal" | "external";
-  icon?: Component;
-}
-
-interface FooterSection {
-  title: string;
-  type: "links" | "social";
-  items: FooterItem[];
-}
+import type { NavItem, FooterItem, FooterSection } from "~/types/layout";
 
 const navItems: NavItem[] = [
   { label: "لیست محصولات", to: "/products", icon: ProductListIcon },
