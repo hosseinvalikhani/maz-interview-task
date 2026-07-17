@@ -29,7 +29,7 @@
               class="text-gray-800 font-medium text-tiny transition-colors duration-200 hover:text-red-300"
             >
               <NuxtLink
-                v-if="item.href.startsWith('/')"
+                v-if="item.type === 'internal'"
                 :to="item.href"
               >
                 {{ item.label }}
