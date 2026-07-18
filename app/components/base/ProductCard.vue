@@ -8,7 +8,9 @@
       class="h-41.5 aspect-square object-contain"
     />
 
-    <p class="text-left px-2 font-extrabold max-w-50 truncate">
+    <p
+      class="text-left px-2 text-blue-900 font-extrabold max-w-35 xl:max-w-55 truncate"
+    >
       {{ product.title }}
     </p>
 
