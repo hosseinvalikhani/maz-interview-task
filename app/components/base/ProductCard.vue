@@ -17,9 +17,10 @@
     <div class="w-full px-2">
       <NuxtLink
         :to="`/product/${product.id}`"
-        class="inline-flex justify-center items-center w-full border-[1.5px] max-h-10 border-gray-50 text-red-300 rounded-2xl py-3 px-5"
+        class="inline-flex justify-center items-center gap-2 w-full border-[1.5px] max-h-10 border-gray-50 text-red-300 rounded-2xl py-3 px-5"
       >
         <p>مشاهده جزئیات</p>
+        <ArrowLeftIcon class="w-4 h-4" />
       </NuxtLink>
     </div>
   </div>
@@ -27,6 +28,8 @@
 
 <script setup lang="ts">
 import type { Product } from "~/types/products";
+
+import ArrowLeftIcon from "../icons/ArrowLeftIcon.vue";
 
 defineProps<{
   product: Product;
