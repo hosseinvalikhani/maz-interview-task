@@ -1,6 +1,19 @@
 <template>
-  <div class="flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5">
-    <div class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div class="min-h-screen flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5">
+    <div
+      v-if="pending"
+      class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
+    >
+      <ProductCardSkeleton
+        v-for="item in 12"
+        :key="item"
+      />
+    </div>
+
+    <div
+      v-else
+      class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
+    >
       <ProductCard
         v-for="product in products"
         :key="product.id"
