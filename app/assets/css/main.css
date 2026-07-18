@@ -9,6 +9,7 @@ body {
 
 @theme {
   --breakpoint-*: initial;
+  --breakpoint-md: 40rem;
   --breakpoint-lg: 64.25rem;
   --breakpoint-xl: 90rem;
 
