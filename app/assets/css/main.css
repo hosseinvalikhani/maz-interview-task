@@ -35,4 +35,5 @@ body {
 
   --shadow-sm: 0 2px 2px 0 rgb(0 0 0 / 0.08);
   --shadow-top: 0 -2px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-card: 0px 10px 40px 0 rgb(0 0 0 / 0.05);
 }
