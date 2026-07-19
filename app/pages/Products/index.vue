@@ -1,5 +1,7 @@
 <template>
-  <div class="flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5 gap-6">
+  <div
+    class="min-h-screen flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5 gap-6"
+  >
     <aside class="w-full lg:w-80 shrink-0">
       <div class="bg-gray-0 border border-blue-50 rounded-2xl p-5 shadow-sm">
         <h3 class="text-tiny font-medium text-gray-700 mb-4">فیلتر و جستجو</h3>
@@ -60,14 +62,36 @@
       </div>
 
       <div
-        v-else
+        v-else-if="products && products.length"
         class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
       >
-        <ProductCard
-          v-for="product in filteredProducts"
-          :key="product.id"
-          :product="product"
-        />
+        <div
+          v-if="appliedSearchQuery.trim() && filteredProducts.length === 0"
+          class="h-100 w-full flex flex-col items-center justify-center col-span-1 md:col-span-2 lg:col-span-3"
+        >
+          <SearchIcon class="w-12 h-12 text-gray-300 mb-4 mx-auto" />
+          <h3 class="text-lg font-bold text-gray-800 mb-2">
+            نتیجه‌ای یافت نشد
+          </h3>
+          <p class="text-sm text-gray-500 mb-6">
+            هیچ محصولی با عبارت "{{ appliedSearchQuery }}" پیدا نشد. لطفا کلمه
+            دیگری را جستجو کنید یا فیلترها را پاک کنید.
+          </p>
+          <button
+            @click="clearSearch"
+            class="px-6 py-2 bg-red-300 text-gray-0 rounded-xl font-bold hover:bg-gray-700 transition-colors"
+          >
+            پاک کردن جستجو
+          </button>
+        </div>
+
+        <template v-else>
+          <ProductCard
+            v-for="product in filteredProducts"
+            :key="product.id"
+            :product="product"
+          />
+        </template>
       </div>
     </div>
   </div>
