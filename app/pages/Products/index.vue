@@ -2,8 +2,8 @@
   <div
     class="min-h-screen flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5 gap-6"
   >
-    <aside class="w-full lg:w-80 shrink-0">
-      <div class="bg-gray-0 border border-blue-50 rounded-2xl p-5 shadow-sm">
+    <aside class="w-full flex flex-col gap-4 lg:w-66.5 shrink-0">
+      <div class="bg-gray-0 border border-blue-50 rounded-3xl p-5 shadow-sm">
         <h3 class="text-tiny font-medium text-gray-700 mb-4">فیلتر و جستجو</h3>
 
         <div class="relative flex items-center mb-3">
@@ -48,6 +48,38 @@
           جستجو
         </button>
       </div>
+
+      <div class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl">
+        <div class="flex items-center justify-between">
+          <h3 class="">مرتب‌سازی</h3>
+          <ArrowDownIcon class="w-4 h-4 text-gray-500" />
+        </div>
+        <div class="flex flex-col gap-5 mt-5">
+          <RadioInput
+            v-model="sortBy"
+            value="count-asc"
+            label="تعداد: کم به زیاد"
+          />
+
+          <RadioInput
+            v-model="sortBy"
+            value="count-desc"
+            label="تعداد: زیاد به کم"
+          />
+
+          <RadioInput
+            v-model="sortBy"
+            value="rate-desc"
+            label="رتبه: زیاد به کم"
+          />
+
+          <RadioInput
+            v-model="sortBy"
+            value="rate-asc"
+            label="رتبه: کم به زیاد"
+          />
+        </div>
+      </div>
     </aside>
 
     <div class="flex-1">
@@ -74,7 +106,8 @@
             نتیجه‌ای یافت نشد
           </h3>
           <p class="text-sm text-gray-500 mb-6">
-            هیچ محصولی با عبارت "{{ appliedSearchQuery }}" پیدا نشد.
+            هیچ محصولی با عبارت "{{ appliedSearchQuery }}" پیدا نشد. لطفا کلمه
+            دیگری را جستجو کنید یا فیلترها را پاک کنید.
           </p>
           <button
             @click="clearSearch"
@@ -100,10 +133,15 @@
 import { computed, ref } from "vue";
 import { useProductsApi } from "~/composables/useProductsApi";
 
+import type { SortOption } from "~/types/sort";
+import type { Product } from "~/types/products";
+
 import ProductCard from "~/components/base/ProductCard.vue";
+import RadioInput from "~/components/base/RadioInput.vue";
 import ProductCardSkeleton from "~/components/base/ProductCardSkeleton.vue";
 import SearchIcon from "~/components/icons/SearchIcon.vue";
 import CloseIcon from "~/components/icons/CloseIcon.vue";
+import ArrowDownIcon from "~/components/icons/ArrowDownIcon.vue";
 
 const { getProducts } = useProductsApi();
 
@@ -111,15 +149,30 @@ const { data: products, pending, error } = getProducts();
 
 const searchQuery = ref<string>("");
 const appliedSearchQuery = ref<string>("");
+const sortBy = ref<SortOption>("count-asc");
 
 const filteredProducts = computed(() => {
   if (!products.value) return [];
 
-  if (!appliedSearchQuery.value.trim()) return products.value;
+  let result = [...products.value];
 
-  const query = appliedSearchQuery.value.toLowerCase();
-  return products.value.filter((p) => p.title.toLowerCase().includes(query));
+  if (appliedSearchQuery.value.trim()) {
+    const query = appliedSearchQuery.value.trim().toLowerCase();
+
+    result = result.filter((product) =>
+      product.title.toLowerCase().includes(query),
+    );
+  }
+
+  return result.sort(sorters[sortBy.value]);
 });
+
+const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
+  "rate-asc": (a, b) => a.rating.rate - b.rating.rate,
+  "rate-desc": (a, b) => b.rating.rate - a.rating.rate,
+  "count-asc": (a, b) => a.rating.count - b.rating.count,
+  "count-desc": (a, b) => b.rating.count - a.rating.count,
+};
 
 const applySearch = () => {
   appliedSearchQuery.value = searchQuery.value;
