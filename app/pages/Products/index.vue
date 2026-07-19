@@ -42,7 +42,7 @@
 
         <button
           @click="applySearch"
-          :disabled="!searchQuery"
+          :disabled="!searchQuery.trim()"
           class="w-full h-10 py-2 bg-red-300 text-gray-0 text-xs border-none rounded-xl font-bold cursor-pointer hover:bg-gray-700 transition-colors disabled:bg-red-200 disabled:cursor-not-allowed"
         >
           جستجو
@@ -74,8 +74,7 @@
             نتیجه‌ای یافت نشد
           </h3>
           <p class="text-sm text-gray-500 mb-6">
-            هیچ محصولی با عبارت "{{ appliedSearchQuery }}" پیدا نشد. لطفا کلمه
-            دیگری را جستجو کنید یا فیلترها را پاک کنید.
+            هیچ محصولی با عبارت "{{ appliedSearchQuery }}" پیدا نشد.
           </p>
           <button
             @click="clearSearch"
