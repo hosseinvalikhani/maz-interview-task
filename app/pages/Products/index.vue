@@ -102,6 +102,29 @@
 
     <div class="flex-1">
       <div
+        class="flex flex-col md:flex-row items-center justify-between gap-4 md:min-h-16 h-auto rounded-3xl shadow-xs mb-6 bg-gray-0 py-4 pr-6 pl-4"
+      >
+        <span class="min-w-30 text-sm font-medium text-gray-900">
+          فیلترهای اعمال شده
+        </span>
+        <div
+          v-if="activeFilters.length > 0"
+          class="flex items-center gap-2 flex-wrap max-h-20 md:max-h-40"
+          :class="{
+            'overflow-y-auto': activeFilters.length > 3,
+          }"
+        >
+          <Badge
+            v-for="filter in activeFilters"
+            :key="filter.id"
+            :title="filter.title"
+            :icon="filter.icon"
+            @remove="removeFilter(filter)"
+          />
+        </div>
+      </div>
+
+      <div
         v-if="pending"
         class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
       >
@@ -149,9 +172,11 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import type { Component } from "vue";
+
 import { useProductsApi } from "~/composables/useProductsApi";
 
-import type { SortOption } from "~/types/sort";
+import type { SortOption, ActiveFilter } from "~/types/filters";
 import type { Product } from "~/types/products";
 
 import ProductCard from "~/components/base/ProductCard.vue";
@@ -161,6 +186,9 @@ import SearchIcon from "~/components/icons/SearchIcon.vue";
 import CloseIcon from "~/components/icons/CloseIcon.vue";
 import ArrowDownIcon from "~/components/icons/ArrowDownIcon.vue";
 import CheckboxInput from "~/components/base/checkboxInput.vue";
+import Badge from "~/components/base/Badge.vue";
+import SortDescendingIcon from "~/components/icons/SortDescendingIcon.vue";
+import SortAcendingIcon from "~/components/icons/SortAcendingIcon.vue";
 
 const { getProducts } = useProductsApi();
 
@@ -211,6 +239,76 @@ const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
   "count-desc": (a, b) => b.rating.count - a.rating.count,
 };
 
+const activeFilters = computed<ActiveFilter[]>(() => {
+  const filters: ActiveFilter[] = [];
+
+  if (appliedSearchQuery.value.trim()) {
+    filters.push({
+      id: "search",
+      type: "search",
+      title: appliedSearchQuery.value,
+      icon: SearchIcon,
+    });
+  }
+
+  if (sortBy.value !== "default") {
+    let sortTitle = "";
+    let sortIcon: Component = SortDescendingIcon;
+
+    switch (sortBy.value) {
+      case "count-asc":
+        sortTitle = "تعداد: کم به زیاد";
+        sortIcon = SortAcendingIcon;
+        break;
+      case "count-desc":
+        sortTitle = "تعداد: زیاد به کم";
+        sortIcon = SortDescendingIcon;
+        break;
+      case "rate-asc":
+        sortTitle = "رتبه: کم به زیاد";
+        sortIcon = SortAcendingIcon;
+        break;
+      case "rate-desc":
+        sortTitle = "رتبه: زیاد به کم";
+        sortIcon = SortDescendingIcon;
+        break;
+    }
+
+    filters.push({
+      id: `sort-${sortBy.value}`,
+      type: "sort",
+      title: sortTitle,
+      icon: sortIcon,
+    });
+  }
+
+  selectedCategories.value.forEach((category) => {
+    filters.push({
+      id: `category-${category}`,
+      type: "category",
+      title: category,
+    });
+  });
+
+  return filters;
+});
+
+const removeFilter = (filter: ActiveFilter) => {
+  switch (filter.type) {
+    case "search":
+      clearSearch();
+      break;
+    case "sort":
+      sortBy.value = "default";
+      break;
+    case "category":
+      selectedCategories.value = selectedCategories.value.filter(
+        (category) => category !== filter.title,
+      );
+      break;
+  }
+};
+
 const applySearch = () => {
   appliedSearchQuery.value = searchQuery.value;
 };
@@ -220,3 +318,4 @@ const clearSearch = () => {
   appliedSearchQuery.value = "";
 };
 </script>
+sss
