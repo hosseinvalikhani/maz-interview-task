@@ -16,7 +16,7 @@
 
     <div class="w-full px-2">
       <NuxtLink
-        :to="`/product/${product.id}`"
+        :to="`/products/${product.id}`"
         class="inline-flex justify-center items-center gap-2 w-full border-[1.5px] max-h-10 border-gray-50 text-red-300 rounded-2xl py-3 px-5"
       >
         <p>مشاهده جزئیات</p>
