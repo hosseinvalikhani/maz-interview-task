@@ -51,7 +51,7 @@
 
       <div class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl">
         <div class="flex items-center justify-between">
-          <h3 class="">مرتب‌سازی</h3>
+          <h3 class="text-tiny font-medium text-gray-700">مرتب‌سازی</h3>
           <ArrowDownIcon class="w-4 h-4 text-gray-500" />
         </div>
         <div class="flex flex-col gap-5 mt-5">
