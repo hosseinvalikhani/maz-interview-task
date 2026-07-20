@@ -149,7 +149,7 @@ const { data: products, pending, error } = getProducts();
 
 const searchQuery = ref<string>("");
 const appliedSearchQuery = ref<string>("");
-const sortBy = ref<SortOption>("count-asc");
+const sortBy = ref<SortOption>("default");
 
 const filteredProducts = computed(() => {
   if (!products.value) return [];
@@ -168,6 +168,7 @@ const filteredProducts = computed(() => {
 });
 
 const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
+  default: () => 0,
   "rate-asc": (a, b) => a.rating.rate - b.rating.rate,
   "rate-desc": (a, b) => b.rating.rate - a.rating.rate,
   "count-asc": (a, b) => a.rating.count - b.rating.count,
