@@ -80,6 +80,24 @@
           />
         </div>
       </div>
+
+      <div class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-tiny font-medium text-gray-700">دسته‌بندی</h3>
+
+          <ArrowDownIcon class="w-4 h-4 text-gray-500" />
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <CheckboxInput
+            v-for="(count, name) in categories"
+            :key="name"
+            :name="name"
+            :count="count"
+            v-model="selectedCategories"
+          />
+        </div>
+      </div>
     </aside>
 
     <div class="flex-1">
@@ -142,6 +160,7 @@ import ProductCardSkeleton from "~/components/base/ProductCardSkeleton.vue";
 import SearchIcon from "~/components/icons/SearchIcon.vue";
 import CloseIcon from "~/components/icons/CloseIcon.vue";
 import ArrowDownIcon from "~/components/icons/ArrowDownIcon.vue";
+import CheckboxInput from "~/components/base/checkboxInput.vue";
 
 const { getProducts } = useProductsApi();
 
@@ -150,11 +169,28 @@ const { data: products, pending, error } = getProducts();
 const searchQuery = ref<string>("");
 const appliedSearchQuery = ref<string>("");
 const sortBy = ref<SortOption>("default");
+const selectedCategories = ref<string[]>([]);
+
+const categories = computed(() => {
+  const counts: Record<string, number> = {};
+
+  products.value?.forEach((product) => {
+    counts[product.category] = (counts[product.category] || 0) + 1;
+  });
+
+  return counts;
+});
 
 const filteredProducts = computed(() => {
   if (!products.value) return [];
 
   let result = [...products.value];
+
+  if (selectedCategories.value.length > 0) {
+    result = result.filter((p) =>
+      selectedCategories.value.includes(p.category),
+    );
+  }
 
   if (appliedSearchQuery.value.trim()) {
     const query = appliedSearchQuery.value.trim().toLowerCase();
