@@ -1,12 +1,19 @@
 <template>
   <div
-    v-if="!pending && !product"
+    v-if="!product"
     class="min-h-screen flex flex-col items-center justify-center"
   >
-    <PageLoading />
+    <PageLoading v-if="status === 'idle'" />
+
+    <p
+      v-if="status === 'success'"
+      class="text-xl text-red-300 font-bold"
+    >
+      کالایی یافت نشد!
+    </p>
   </div>
 
-  <template v-if="pending">
+  <template v-if="status === 'pending'">
     <div class="min-h-screen space-y-3">
       <div
         class="w-70 h-10 bg-gray-200 animate-pulse rounded-2xl my-6.5 lg:my-6"
@@ -21,7 +28,7 @@
     </div>
   </template>
 
-  <template v-else-if="error"
+  <template v-else-if="status === 'error'"
     ><div class="h-screen flex flex-col items-center justify-center gap-2">
       <p class="text-xl font-medium text-black-0">خطایی رخ داد</p>
       <p>{{ error }}</p>
@@ -160,5 +167,5 @@ const id = route.params.id as string;
 
 const { getProductById } = useProductsDetail(id);
 
-const { data: product, pending, error, refresh } = getProductById();
+const { data: product, error, refresh, status } = getProductById();
 </script>
