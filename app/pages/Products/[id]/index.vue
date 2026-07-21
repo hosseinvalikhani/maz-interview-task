@@ -1,5 +1,24 @@
 <template>
-  <div class="min-h-screen">
+  <div
+    v-if="pending"
+    class="min-h-screen space-y-3"
+  >
+    <div
+      class="w-70 h-10 bg-gray-200 animate-pulse rounded-2xl my-6.5 lg:my-6"
+    ></div>
+
+    <div class="w-full h-80 bg-gray-200 animate-pulse rounded-2xl"></div>
+
+    <div
+      v-for="item in 5"
+      class="w-full h-12 bg-gray-200 animate-pulse rounded-2xl"
+    ></div>
+  </div>
+
+  <div
+    v-else-if="!pending && product?.title"
+    class="min-h-screen"
+  >
     <nav class="my-6.5 lg:my-6">
       <ul class="flex items-center">
         <li>
@@ -25,6 +44,7 @@
           :src="product?.image"
           :alt="product?.description"
           class="h-58.75 aspect-square object-contain lg:h-77.5"
+          loading="lazy"
         />
         <div
           class="absolute flex items-center justify-center top-2 right-2 w-10 h-10 bg-black-0/50 rounded-[13px]"
