@@ -1,22 +1,42 @@
 <template>
   <div
-    v-if="pending"
-    class="min-h-screen space-y-3"
+    v-if="!pending && !product"
+    class="min-h-screen flex flex-col items-center justify-center"
   >
-    <div
-      class="w-70 h-10 bg-gray-200 animate-pulse rounded-2xl my-6.5 lg:my-6"
-    ></div>
-
-    <div class="w-full h-80 bg-gray-200 animate-pulse rounded-2xl"></div>
-
-    <div
-      v-for="item in 5"
-      class="w-full h-12 bg-gray-200 animate-pulse rounded-2xl"
-    ></div>
+    <PageLoading />
   </div>
 
+  <template v-if="pending">
+    <div class="min-h-screen space-y-3">
+      <div
+        class="w-70 h-10 bg-gray-200 animate-pulse rounded-2xl my-6.5 lg:my-6"
+      ></div>
+
+      <div class="w-full h-80 bg-gray-200 animate-pulse rounded-2xl"></div>
+
+      <div
+        v-for="item in 5"
+        class="w-full h-12 bg-gray-200 animate-pulse rounded-2xl"
+      ></div>
+    </div>
+  </template>
+
+  <template v-else-if="error"
+    ><div class="h-screen flex flex-col items-center justify-center gap-2">
+      <p class="text-xl font-medium text-black-0">خطایی رخ داد</p>
+      <p>{{ error }}</p>
+      <button
+        aria-label="تلاش مجدد"
+        @click="() => refresh"
+        class="inline-flex items-center cursor-pointer gap-2 rounded-md bg-red-200 px-6 py-3 text-sm font-semibold text-gray-0 shadow-sm transition-all duration-200 hover:bg-red-300 hover:shadow-lg hover:shadow-red-300/25"
+      >
+        تلاش مجدد
+      </button>
+    </div></template
+  >
+
   <div
-    v-else-if="!pending && product?.title"
+    v-else-if="product"
     class="min-h-screen"
   >
     <nav class="my-6.5 lg:my-6">
@@ -132,11 +152,13 @@ import { useProductsDetail } from "~/composables/useProductDetailApi";
 import ArrowLeftIcon from "~/components/icons/ArrowLeftIcon.vue";
 import HomeIcon from "~/components/icons/HomeIcon.vue";
 import MagnifierIcon from "~/components/icons/MagnifierIcon.vue";
+import CircleLoadingIcon from "~/components/icons/CircleLoadingIcon.vue";
+import PageLoading from "~/components/base/PageLoading.vue";
 
 const route = useRoute();
 const id = route.params.id as string;
 
 const { getProductById } = useProductsDetail(id);
 
-const { data: product, pending, error } = getProductById();
+const { data: product, pending, error, refresh } = getProductById();
 </script>
