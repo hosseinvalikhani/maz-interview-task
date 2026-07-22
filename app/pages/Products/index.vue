@@ -1,5 +1,20 @@
 <template>
   <div
+    v-if="!products"
+    class="min-h-screen flex flex-col items-center justify-center"
+  >
+    <PageLoading v-if="status === 'idle'" />
+
+    <p
+      v-if="status === 'success'"
+      class="text-xl text-red-300 font-bold"
+    >
+      کالایی موجود نیست!
+    </p>
+  </div>
+
+  <div
+    v-else
     class="min-h-screen flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5 gap-6"
   >
     <aside class="w-full flex flex-col gap-4 lg:w-66.5 shrink-0">
@@ -125,7 +140,7 @@
       </div>
 
       <div
-        v-if="pending"
+        v-if="status === 'pending'"
         class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
       >
         <ProductCardSkeleton
@@ -135,7 +150,7 @@
       </div>
 
       <div
-        v-else-if="products && products.length"
+        v-else
         class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
       >
         <div
@@ -189,10 +204,11 @@ import CheckboxInput from "~/components/base/checkboxInput.vue";
 import Badge from "~/components/base/Badge.vue";
 import SortDescendingIcon from "~/components/icons/SortDescendingIcon.vue";
 import SortAcendingIcon from "~/components/icons/SortAcendingIcon.vue";
+import PageLoading from "~/components/base/PageLoading.vue";
 
 const { getProducts } = useProductsApi();
 
-const { data: products, pending, error } = getProducts();
+const { data: products, pending, error, refresh, status } = getProducts();
 
 const searchQuery = ref<string>("");
 const appliedSearchQuery = ref<string>("");
