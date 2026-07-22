@@ -1,19 +1,26 @@
 <template>
   <div
-    v-if="!product"
+    v-if="status === 'idle'"
     class="min-h-screen flex flex-col items-center justify-center"
   >
-    <PageLoading v-if="status === 'idle'" />
-
-    <p
-      v-if="status === 'success'"
-      class="text-xl text-red-300 font-bold"
-    >
-      کالایی یافت نشد!
-    </p>
+    <PageLoading />
   </div>
 
-  <template v-if="status === 'pending'">
+  <div
+    v-else-if="status === 'error'"
+    class="min-h-screen flex flex-col items-center justify-center space-y-4"
+  >
+    <p class="text-xl font-medium text-black-0">خطایی رخ داد</p>
+    <button
+      aria-label="تلاش مجدد"
+      @click="() => refresh()"
+      class="inline-flex items-center cursor-pointer gap-2 rounded-md bg-red-200 px-6 py-3 text-sm font-semibold text-gray-0 shadow-sm transition-all duration-200 hover:bg-red-300 hover:shadow-lg hover:shadow-red-300/25"
+    >
+      تلاش مجدد
+    </button>
+  </div>
+
+  <template v-else-if="status === 'pending'">
     <div class="min-h-screen space-y-3">
       <div
         class="w-70 h-10 bg-gray-200 animate-pulse rounded-2xl my-6.5 lg:my-6"
@@ -28,22 +35,8 @@
     </div>
   </template>
 
-  <template v-else-if="status === 'error'"
-    ><div class="h-screen flex flex-col items-center justify-center gap-2">
-      <p class="text-xl font-medium text-black-0">خطایی رخ داد</p>
-      <p>{{ error }}</p>
-      <button
-        aria-label="تلاش مجدد"
-        @click="() => refresh"
-        class="inline-flex items-center cursor-pointer gap-2 rounded-md bg-red-200 px-6 py-3 text-sm font-semibold text-gray-0 shadow-sm transition-all duration-200 hover:bg-red-300 hover:shadow-lg hover:shadow-red-300/25"
-      >
-        تلاش مجدد
-      </button>
-    </div></template
-  >
-
   <div
-    v-else-if="product"
+    v-else-if="status === 'success' && !!product"
     class="min-h-screen"
   >
     <nav class="my-6.5 lg:my-6">
@@ -156,6 +149,13 @@
         </tbody>
       </table>
     </div>
+  </div>
+
+  <div
+    v-else
+    class="min-h-screen flex flex-col items-center justify-center"
+  >
+    <p class="text-xl text-red-300 font-bold">کالایی یافت نشد!</p>
   </div>
 </template>
 
