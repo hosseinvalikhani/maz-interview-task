@@ -58,7 +58,11 @@
           <NuxtLink to="/products/">لیست محصولات</NuxtLink>
         </li>
         <li><ArrowLeftIcon class="w-5 h-5 text-gray-500" /></li>
-        <li class="text-sm font-bold text-gray-500">{{ product?.title }}</li>
+        <li
+          class="text-sm font-bold text-gray-500 max-w-34 truncate md:max-w-full"
+        >
+          {{ product?.title }}
+        </li>
       </ul>
     </nav>
 
@@ -83,8 +87,8 @@
 
     <div class="p-4 bg-gray-0 mt-6 mb-9.5 rounded-3xl">
       <h2 class="text-xl font-bold text-blue-900 mb-4">مشخصات فنی</h2>
-      <table class="w-full space-y-4">
-        <tbody>
+      <table class="w-full">
+        <tbody class="space-y-4">
           <tr class="flex flex-col gap-3 justify-center w-full lg:flex-row">
             <td
               class="flex items-center w-full py-3 px-4 rounded-2xl text-sm font-medium text-gray-600 min-h-12 h-auto bg-gray-25 lg:rounded-l-none lg:w-43"
