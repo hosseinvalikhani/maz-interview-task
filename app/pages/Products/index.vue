@@ -24,106 +24,123 @@
     v-if="status !== 'idle'"
     class="min-h-screen flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5 gap-6"
   >
-    <aside class="w-full flex flex-col gap-4 lg:w-66.5 shrink-0">
-      <div class="bg-gray-0 border border-blue-50 rounded-3xl p-5 shadow-sm">
-        <h3 class="text-tiny font-medium text-gray-700 mb-4">فیلتر و جستجو</h3>
-
-        <div class="relative flex items-center mb-3">
-          <label
-            for="product-search"
-            class="sr-only"
-            >جستجو محصول</label
-          >
-
-          <input
-            v-model="searchQuery"
-            id="product-search"
-            type="text"
-            placeholder="جستجو محصول"
-            aria-label="جستجو محصول"
-            class="w-full py-2 pr-15.5 pl-10 h-10 border border-blue-50 rounded-xl text-tiny font-medium text-gray-900 outline-none focus:border-red-300 transition-colors"
-            @keyup.enter="applySearch"
-          />
-          <button
-            v-if="searchQuery"
-            aria-label="پاک کردن جستجو"
-            class="absolute left-4 cursor-pointer text-gray-600"
-            @click="clearSearch"
-          >
-            <CloseIcon class="w-4 h-4 text-red-300" />
-          </button>
-          <button
-            class="absolute right-4 text-lg text-gray-500 cursor-pointer"
-            aria-label="جستجو"
-            @click="applySearch"
-          >
-            <SearchIcon class="w-4 h-4 text-red-300" />
-          </button>
-          <div class="absolute right-11 border h-6 border-gray-50" />
-        </div>
-
-        <button
-          @click="applySearch"
-          :disabled="!searchQuery.trim()"
-          class="w-full h-10 py-2 bg-red-300 text-gray-0 text-xs border-none rounded-xl font-bold cursor-pointer hover:bg-gray-700 transition-colors disabled:bg-red-200 disabled:cursor-not-allowed"
-        >
-          جستجو
-        </button>
-      </div>
-
-      <div class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl">
-        <div class="flex items-center justify-between">
-          <h3 class="text-tiny font-medium text-gray-700">مرتب‌سازی</h3>
-          <ArrowDownIcon class="w-4 h-4 text-gray-500" />
-        </div>
-        <div class="flex flex-col gap-5 mt-5">
-          <RadioInput
-            v-model="sortBy"
-            value="count-asc"
-            label="تعداد: کم به زیاد"
-          />
-
-          <RadioInput
-            v-model="sortBy"
-            value="count-desc"
-            label="تعداد: زیاد به کم"
-          />
-
-          <RadioInput
-            v-model="sortBy"
-            value="rate-desc"
-            label="رتبه: زیاد به کم"
-          />
-
-          <RadioInput
-            v-model="sortBy"
-            value="rate-asc"
-            label="رتبه: کم به زیاد"
-          />
-        </div>
-      </div>
-
-      <div
-        v-if="products?.length"
-        class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl"
+    <div class="w-full lg:w-66.5 shrink-0 flex flex-col gap-4">
+      <button
+        @click="toggleShowSidebar"
+        aria-label="نمایش یا مخفی کردن فیلترها"
+        class="lg:hidden w-full h-12 bg-gray-0 border border-blue-50 rounded-3xl px-5 text-tiny font-medium text-gray-700 shadow-sm flex items-center justify-between cursor-pointer transition-colors hover:bg-gray-50"
       >
-        <div class="flex items-center justify-between mb-5">
-          <h3 class="text-tiny font-medium text-gray-700">دسته‌بندی</h3>
+        <span>{{
+          showSidebar ? "مخفی کردن فیلترها و جستجو" : "نمایش فیلترها"
+        }}</span>
+        <ArrowDownIcon
+          class="w-4 h-4 text-gray-500 transition-transform duration-300"
+          :class="showSidebar ? 'rotate-180' : ''"
+        />
+      </button>
 
-          <ArrowDownIcon class="w-4 h-4 text-gray-500" />
+      <aside
+        class="flex flex-col gap-4"
+        :class="showSidebar ? 'flex' : 'hidden lg:flex'"
+      >
+        <div class="bg-gray-0 border border-blue-50 rounded-3xl p-5 shadow-sm">
+          <h3 class="text-tiny font-medium text-gray-700 mb-4">
+            فیلتر و جستجو
+          </h3>
+
+          <div class="relative flex items-center mb-3">
+            <label
+              for="product-search"
+              class="sr-only"
+              >جستجو محصول</label
+            >
+
+            <input
+              v-model="searchQuery"
+              id="product-search"
+              type="text"
+              placeholder="جستجو محصول"
+              aria-label="جستجو محصول"
+              class="w-full py-2 pr-15.5 pl-10 h-10 border border-blue-50 rounded-xl text-tiny font-medium text-gray-900 outline-none focus:border-red-300 transition-colors"
+              @keyup.enter="applySearch"
+            />
+            <button
+              v-if="searchQuery"
+              aria-label="پاک کردن جستجو"
+              class="absolute left-4 cursor-pointer text-gray-600"
+              @click="clearSearch"
+            >
+              <CloseIcon class="w-4 h-4 text-red-300" />
+            </button>
+            <button
+              class="absolute right-4 text-lg text-gray-500 cursor-pointer"
+              aria-label="جستجو"
+              @click="applySearch"
+            >
+              <SearchIcon class="w-4 h-4 text-red-300" />
+            </button>
+            <div class="absolute right-11 border h-6 border-gray-50" />
+          </div>
+
+          <button
+            @click="applySearch"
+            :disabled="!searchQuery.trim()"
+            class="w-full h-10 py-2 bg-red-300 text-gray-0 text-xs border-none rounded-xl font-bold cursor-pointer hover:bg-gray-700 transition-colors disabled:bg-red-200 disabled:cursor-not-allowed"
+          >
+            جستجو
+          </button>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <CheckboxInput
-            v-for="(count, name) in categories"
-            :key="name"
-            :name="name"
-            :count="count"
-            v-model="selectedCategories"
-          />
+        <div class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-tiny font-medium text-gray-700">مرتب‌سازی</h3>
+            <ArrowDownIcon class="w-4 h-4 text-gray-500" />
+          </div>
+          <div class="flex flex-col gap-5 mt-5">
+            <RadioInput
+              v-model="sortBy"
+              value="count-asc"
+              label="تعداد: کم به زیاد"
+            />
+            <RadioInput
+              v-model="sortBy"
+              value="count-desc"
+              label="تعداد: زیاد به کم"
+            />
+            <RadioInput
+              v-model="sortBy"
+              value="rate-desc"
+              label="رتبه: زیاد به کم"
+            />
+            <RadioInput
+              v-model="sortBy"
+              value="rate-asc"
+              label="رتبه: کم به زیاد"
+            />
+          </div>
         </div>
-      </div>
-    </aside>
+
+        <div
+          v-if="products?.length"
+          class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl"
+        >
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-tiny font-medium text-gray-700">دسته‌بندی</h3>
+            <ArrowDownIcon class="w-4 h-4 text-gray-500" />
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <CheckboxInput
+              v-for="(count, name) in categories"
+              :key="name"
+              :name="name"
+              :count="count"
+              v-model="selectedCategories"
+            />
+          </div>
+        </div>
+      </aside>
+    </div>
 
     <div class="flex-1 w-full">
       <div
@@ -135,9 +152,7 @@
         <div
           v-if="activeFilters.length > 0"
           class="flex items-center gap-2 flex-wrap max-h-20 md:max-h-40"
-          :class="{
-            'overflow-y-auto': activeFilters.length > 3,
-          }"
+          :class="{ 'overflow-y-auto': activeFilters.length > 3 }"
         >
           <Badge
             v-for="filter in activeFilters"
@@ -233,6 +248,7 @@ const searchQuery = ref<string>("");
 const appliedSearchQuery = ref<string>("");
 const sortBy = ref<SortOption>("default");
 const selectedCategories = ref<string[]>([]);
+const showSidebar = ref(true);
 
 const categories = computed(() => {
   const counts: Record<string, number> = {};
@@ -257,7 +273,6 @@ const filteredProducts = computed(() => {
 
   if (appliedSearchQuery.value.trim()) {
     const query = appliedSearchQuery.value.trim().toLowerCase();
-
     result = result.filter((product) =>
       product.title.toLowerCase().includes(query),
     );
@@ -354,5 +369,9 @@ const applySearch = () => {
 const clearSearch = () => {
   searchQuery.value = "";
   appliedSearchQuery.value = "";
+};
+
+const toggleShowSidebar = () => {
+  showSidebar.value = !showSidebar.value;
 };
 </script>
