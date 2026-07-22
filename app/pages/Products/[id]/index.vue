@@ -58,7 +58,11 @@
           <NuxtLink to="/products/">لیست محصولات</NuxtLink>
         </li>
         <li><ArrowLeftIcon class="w-5 h-5 text-gray-500" /></li>
-        <li class="text-sm font-bold text-gray-500">{{ product?.title }}</li>
+        <li
+          class="text-sm font-bold text-gray-500 max-w-34 truncate md:max-w-full"
+        >
+          {{ product?.title }}
+        </li>
       </ul>
     </nav>
 
