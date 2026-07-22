@@ -161,9 +161,11 @@
           <h3 class="text-lg font-bold text-gray-800 mb-2">
             نتیجه‌ای یافت نشد
           </h3>
-          <p class="text-sm text-gray-500 mb-6">
-            هیچ محصولی با عبارت "{{ appliedSearchQuery }}" پیدا نشد. لطفا کلمه
-            دیگری را جستجو کنید یا فیلترها را پاک کنید.
+          <p class="inline-flex text-sm text-gray-500 mb-6">
+            هیچ محصولی با عبارت
+            <span class="max-w-20 truncate"> "{{ appliedSearchQuery }}" </span>
+            پیدا نشد. لطفا کلمه دیگری را جستجو کنید یا کلمه جستجو شده را پاک
+            کنید.
           </p>
           <button
             @click="clearSearch"
