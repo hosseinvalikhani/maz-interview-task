@@ -1,20 +1,27 @@
 <template>
   <div
-    v-if="!products"
+    v-if="status === 'idle'"
     class="min-h-screen flex flex-col items-center justify-center"
   >
-    <PageLoading v-if="status === 'idle'" />
-
-    <p
-      v-if="status === 'success'"
-      class="text-xl text-red-300 font-bold"
-    >
-      کالایی موجود نیست!
-    </p>
+    <PageLoading />
   </div>
 
   <div
-    v-else
+    v-else-if="status === 'error'"
+    class="min-h-screen flex flex-col items-center justify-center space-y-4"
+  >
+    <p class="text-xl font-medium text-black-0">خطایی رخ داد</p>
+    <button
+      aria-label="تلاش مجدد"
+      @click="() => refresh()"
+      class="inline-flex items-center cursor-pointer gap-2 rounded-md bg-red-200 px-6 py-3 text-sm font-semibold text-gray-0 shadow-sm transition-all duration-200 hover:bg-red-300 hover:shadow-lg hover:shadow-red-300/25"
+    >
+      تلاش مجدد
+    </button>
+  </div>
+
+  <div
+    v-if="status !== 'idle'"
     class="min-h-screen flex flex-col mt-6 mb-9 lg:flex-row lg:mb-11.5 gap-6"
   >
     <aside class="w-full flex flex-col gap-4 lg:w-66.5 shrink-0">
@@ -96,7 +103,10 @@
         </div>
       </div>
 
-      <div class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl">
+      <div
+        v-if="products?.length"
+        class="bg-gray-0 pt-4 pb-6 px-4 rounded-3xl"
+      >
         <div class="flex items-center justify-between mb-5">
           <h3 class="text-tiny font-medium text-gray-700">دسته‌بندی</h3>
 
@@ -115,7 +125,7 @@
       </div>
     </aside>
 
-    <div class="flex-1">
+    <div class="flex-1 w-full">
       <div
         class="flex flex-col md:flex-row items-center justify-between gap-4 md:min-h-16 h-auto rounded-3xl shadow-xs mb-6 bg-gray-0 py-4 pr-6 pl-4"
       >
@@ -154,7 +164,14 @@
         class="grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-3 gap-4"
       >
         <div
-          v-if="appliedSearchQuery.trim() && filteredProducts.length === 0"
+          v-if="products?.length === 0"
+          class="h-100 w-full flex flex-col items-center justify-center col-span-1 md:col-span-2 lg:col-span-3"
+        >
+          <p class="text-3xl text-black-0 mb-6">کالایی موجود نیست!!</p>
+        </div>
+
+        <div
+          v-else-if="appliedSearchQuery.trim() && filteredProducts.length === 0"
           class="h-100 w-full flex flex-col items-center justify-center col-span-1 md:col-span-2 lg:col-span-3"
         >
           <SearchIcon class="w-12 h-12 text-gray-300 mb-4 mx-auto" />
@@ -210,7 +227,7 @@ import PageLoading from "~/components/base/PageLoading.vue";
 
 const { getProducts } = useProductsApi();
 
-const { data: products, pending, error, refresh, status } = getProducts();
+const { data: products, error, refresh, status } = getProducts();
 
 const searchQuery = ref<string>("");
 const appliedSearchQuery = ref<string>("");
@@ -328,6 +345,9 @@ const removeFilter = (filter: ActiveFilter) => {
 };
 
 const applySearch = () => {
+  if (!searchQuery.value.trim()) {
+    return;
+  }
   appliedSearchQuery.value = searchQuery.value;
 };
 
@@ -336,4 +356,3 @@ const clearSearch = () => {
   appliedSearchQuery.value = "";
 };
 </script>
-sss
