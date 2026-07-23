@@ -16,4 +16,14 @@ export default defineNuxtConfig({
   },
 
   modules: ["@nuxt/image"],
+
+  routeRules: {
+    "/Products/**": { prerender: false },
+  },
+
+  nitro: {
+    prerender: {
+      failOnError: false,
+    },
+  },
 });
