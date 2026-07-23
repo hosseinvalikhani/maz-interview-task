@@ -3,6 +3,20 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
+
+  app: {
+    baseURL: "/maz-interview-task/",
+    head: {
+      link: [
+        {
+          rel: "icon",
+          type: "image/x-icon",
+          href: "/maz-interview-task/favicon.ico",
+        },
+      ],
+    },
+  },
+
   css: ["./app/assets/css/main.css"],
 
   vite: {
